@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional clipping agency turning long-form content into viral short-form clips for TikTok, YouTube Shorts, Instagram Reels &amp; more.">
+    <title>ClipScale • Viral Clips for Creators &amp; Brands</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+
+        :root {
+            --tw-color-primary: #00f0ff;
+        }
+
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+
+        .tail-container * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(90deg, #0a0a0a 0%, #1a1a2e 100%);
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .clip-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .clip-card:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 25px 50px -12px rgb(0 240 255 / 0.3);
+        }
+
+        .modal {
+            animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .product-bar {
+            scrollbar-width: none;
+        }
+
+        .product-bar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="tail-container bg-[#0a0a0a] text-white overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 bg-gradient-to-br from-[#00f0ff] to-[#ff00cc] rounded-2xl flex items-center justify-center text-xl font-bold rotate-12">✂️</div>
+                <h1 class="heading-font text-3xl tracking-tighter font-semibold">ClipScale</h1>
+            </div>
+
+            <div class="hidden md:flex items-center gap-x-10 text-sm font-medium">
+                <a href="#services" class="hover:text-[#00f0ff]">Services</a>
+                <a href="#products" class="hover:text-[#00f0ff]">Products</a>
+                <a href="#portfolio" class="hover:text-[#00f0ff]">Portfolio</a>
+                <a href="#pricing" class="hover:text-[#00f0ff]">Pricing</a>
+                <a href="#creators" class="hover:text-[#00f0ff]">For Creators</a>
+            </div>
+
+            <div class="flex items-center gap-x-4">
+                <button onclick="showEmailPopup()"
+                        class="px-6 py-2.5 text-sm font-semibold border border-white/30 hover:border-[#00f0ff] rounded-3xl flex items-center gap-x-2">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Get Free Tips</span>
+                </button>
+                <button onclick="toggleMobileMenu()"
+                        class="md:hidden w-11 h-11 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <button onclick="showMessageModal()"
+                        class="bg-white text-black hover:bg-[#00f0ff] hover:text-black px-8 py-3 rounded-3xl font-semibold flex items-center gap-x-2 shadow-lg shadow-[#00f0ff]/50">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span class="hidden sm:inline">Message Us</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#0a0a0a] border-t border-white/10 px-8 py-6">
+            <div class="flex flex-col gap-y-6 text-lg">
+                <a href="#services" onclick="toggleMobileMenu()" class="hover:text-[#00f0ff]">Services</a>
+                <a href="#products" onclick="toggleMobileMenu()" class="hover:text-[#00f0ff]">Products</a>
+                <a href="#portfolio" onclick="toggleMobileMenu()" class="hover:text-[#00f0ff]">Portfolio</a>
+                <a href="#pricing" onclick="toggleMobileMenu()" class="hover:text-[#00f0ff]">Pricing</a>
+                <a href="#creators" onclick="toggleMobileMenu()" class="hover:text-[#00f0ff]">For Creators</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-16 items-center">
+            <div class="pt-20 md:pt-0">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 text-white text-sm font-medium px-5 py-2 rounded-3xl mb-6">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00f0ff] opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-[#00f0ff]"></span>
+                    </span>
+                    NOW BOOKING Q3 CAMPAIGNS
+                </div>
+
+                <h1 class="heading-font text-6xl md:text-7xl leading-none tracking-tighter font-semibold mb-6">
+                    Your long-form content.<br>
+                    <span class="bg-gradient-to-r from-[#00f0ff] to-[#ff00cc] bg-clip-text text-transparent">Viral short clips.</span>
+                </h1>
+
+                <p class="text-xl text-gray-300 max-w-lg mb-10">
+                    Professional clipping agency for creators &amp; brands. We turn podcasts, interviews, and live streams into scroll-stopping shorts that actually convert.
+                </p>
+
+                <div class="flex items-center gap-x-4">
+                    <button onclick="document.getElementById('products').scrollIntoView({ behavior: 'smooth' })"
+                            class="bg-[#00f0ff] hover:bg-white hover:text-black text-black px-10 py-5 rounded-3xl font-semibold text-lg flex items-center gap-x-3 shadow-xl shadow-[#00f0ff]/40">
+                        <span>Browse Products</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button onclick="showMessageModal()"
+                            class="border-2 border-white/60 hover:border-[#00f0ff] px-8 py-5 rounded-3xl font-semibold flex items-center gap-x-3">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Run a Campaign</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-x-8 mt-12 text-sm">
+                    <div class="flex -space-x-4">
+                        <div class="w-8 h-8 bg-[#ff00cc] rounded-2xl flex items-center justify-center text-xs ring-2 ring-[#0a0a0a]">T</div>
+                        <div class="w-8 h-8 bg-[#00f0ff] rounded-2xl flex items-center justify-center text-xs ring-2 ring-[#0a0a0a]">YT</div>
+                        <div class="w-8 h-8 bg-white text-black rounded-2xl flex items-center justify-center text-xs ring-2 ring-[#0a0a0a]">IG</div>
+                    </div>
+                    <div>
+                        <p class="font-medium">Featured in</p>
+                        <p class="text-gray-400">MrBeast • Huberman Lab • Alex Hormozi • 200+ creators</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Visual -->
+            <div class="relative hidden md:flex justify-end">
+                <div class="w-[520px] h-[520px] relative">
+                    <!-- Floating clip frames -->
+                    <div class="absolute top-12 left-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-3 rotate-[-12deg] animate-float shadow-2xl" style="animation-delay: 0s;">
+                        <img src="https://picsum.photos/id/1015/280/380" alt="clip" class="w-64 h-80 object-cover rounded-2xl">
+                        <div class="absolute bottom-4 left-4 bg-black/70 text-white text-xs px-3 py-1 rounded-2xl flex items-center"><i class="fa-solid fa-tiktok mr-1"></i> 2.4M views</div>
+                    </div>
+
+                    <div class="absolute top-40 right-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-3 rotate-[8deg] animate-float" style="animation-delay: 1.2s;">
+                        <img src="https://picsum.photos/id/201/280/380" alt="clip" class="w-64 h-80 object-cover rounded-2xl">
+                        <div class="absolute bottom-4 left-4 bg-black/70 text-white text-xs px-3 py-1 rounded-2xl flex items-center"><i class="fa-solid fa-youtube mr-1"></i> 1.8M views</div>
+                    </div>
+
+                    <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-gradient-to-br from-[#00f0ff] to-[#ff00cc] text-black font-bold text-2xl px-8 py-4 rounded-3xl flex items-center shadow-2xl shadow-[#00f0ff]/50 animate-float" style="animation-delay: 2.4s;">
+                        <i class="fa-solid fa-scissors mr-3"></i>
+                        14,892 clips delivered
+                    </div>
+
+                    <!-- Play button overlay -->
+                    <div onclick="fakePlayVideo()"
+                         class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-white/90 hover:bg-white text-black rounded-3xl flex items-center justify-center text-5xl shadow-2xl cursor-pointer z-10">
+                        <i class="fa-solid fa-play ml-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-12 left-1/2 flex flex-col items-center text-xs tracking-widest">
+            <div class="mb-2">SCROLL FOR PRODUCTS</div>
+            <i class="fa-solid fa-chevron-down animate-bounce"></i>
+        </div>
+    </header>
+
+    <!-- PRODUCTS BAR (clickable horizontal scroll) -->
+    <section id="products" class="py-12 bg-white/5 border-y border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-4xl heading-font tracking-tighter">Our Products</h2>
+                <a href="#" onclick="showMessageModal()" class="text-[#00f0ff] flex items-center gap-x-2 text-sm font-medium">
+                    Need a custom campaign? Message us <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="product-bar flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory">
+                <!-- Product 1 -->
+                <div onclick="selectProduct(0)" class="clip-card min-w-[320px] bg-[#111] rounded-3xl p-6 snap-start cursor-pointer">
+                    <div class="text-[#00f0ff] text-sm font-medium mb-2 flex items-center"><i class="fa-solid fa-bolt mr-2"></i>STARTER</div>
+                    <h3 class="text-3xl font-semibold mb-1">Quick 15-Clip Pack</h3>
+                    <p class="text-gray-400 mb-8">15 high-performing shorts from one long video. Perfect for weekly content.</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-5xl font-semibold">$1,299</span>
+                            <span class="text-gray-400 text-sm">one-time</span>
+                        </div>
+                        <button class="bg-white text-black px-6 py-3 rounded-2xl text-sm font-semibold">Select →</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div onclick="selectProduct(1)" class="clip-card min-w-[320px] bg-[#111] rounded-3xl p-6 snap-start cursor-pointer ring-2 ring-[#00f0ff]">
+                    <div class="text-[#ff00cc] text-sm font-medium mb-2 flex items-center"><i class="fa-solid fa-fire mr-2"></i>MOST POPULAR</div>
+                    <h3 class="text-3xl font-semibold mb-1">Viral Reel System</h3>
+                    <p class="text-gray-400 mb-8">30 clips + thumbnail strategy + caption hooks. 10x your reach guaranteed.</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-5xl font-semibold">$3,499</span>
+                            <span class="text-gray-400 text-sm">per month</span>
+                        </div>
+                        <button class="bg-[#ff00cc] text-white px-6 py-3 rounded-2xl text-sm font-semibold">Select →</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div onclick="selectProduct(2)" class="clip-card min-w-[320px] bg-[#111] rounded-3xl p-6 snap-start cursor-pointer">
+                    <div class="text-[#00f0ff] text-sm font-medium mb-2 flex items-center"><i class="fa-solid fa-rocket mr-2"></i>ENTERPRISE</div>
+                    <h3 class="text-3xl font-semibold mb-1">Full Campaign Kit</h3>
+                    <p class="text-gray-400 mb-8">60+ clips, cross-platform strategy, performance reporting &amp; creator DM support.</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-5xl font-semibold">$8,900</span>
+                            <span class="text-gray-400 text-sm">per campaign</span>
+                        </div>
+                        <button class="bg-white text-black px-6 py-3 rounded-2xl text-sm font-semibold">Select →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMAIL CAPTURE POPUP -->
+    <div id="emailPopup" onclick="if(event.target.id === 'emailPopup')hideEmailPopup()"
+         class="hidden fixed inset-0 bg-black/70 backdrop-blur-xl z-[9999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()"
+             class="modal bg-[#111] w-full max-w-lg mx-4 rounded-3xl p-10 relative">
+            <button onclick="hideEmailPopup()" class="absolute top-6 right-6 text-3xl text-white/40 hover:text-white">×</button>
+
+            <div class="text-center mb-8">
+                <div class="mx-auto w-16 h-16 bg-gradient-to-br from-[#00f0ff] to-[#ff00cc] rounded-2xl flex items-center justify-center text-4xl mb-6">✂️</div>
+                <h2 class="text-4xl heading-font tracking-tighter mb-3">Get your first viral clip for free</h2>
+                <p class="text-gray-400">Join 12,487 creators who receive weekly clipping strategies + a free sample clip every month.</p>
+            </div>
+
+            <form onsubmit="handleEmailSubmit(event)" class="space-y-6">
+                <input type="email" id="popupEmail" placeholder="your@email.com"
+                       class="w-full bg-white/10 border border-white/30 focus:border-[#00f0ff] rounded-3xl px-8 py-6 text-lg outline-none">
+                <input type="text" id="popupName" placeholder="First name (optional)"
+                       class="w-full bg-white/10 border border-white/30 focus:border-[#00f0ff] rounded-3xl px-8 py-6 text-lg outline-none">
+
+                <button type="submit"
+                        class="w-full bg-gradient-to-r from-[#00f0ff] to-[#ff00cc] text-black py-6 rounded-3xl text-xl font-semibold">
+                    Claim My Free Sample Clip
+                </button>
+            </form>
+
+            <p class="text-center text-xs text-gray-400 mt-8">Zero spam. Unsubscribe anytime.</p>
+        </div>
+    </div>
+
+    <!-- MESSAGE US MODAL (for creators running campaigns) -->
+    <div id="messageModal" onclick="if(event.target.id === 'messageModal')hideMessageModal()"
+         class="hidden fixed inset-0 bg-black/70 backdrop-blur-xl z-[9999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()"
+             class="modal bg-[#111] w-full max-w-xl mx-4 rounded-3xl p-10 relative">
+            <button onclick="hideMessageModal()" class="absolute top-6 right-6 text-3xl text-white/40 hover:text-white">×</button>
+
+            <h2 class="text-4xl heading-font tracking-tighter mb-2">Ready to run a campaign?</h2>
+            <p class="text-gray-400 mb-8">Tell us about your long-form content and we'll DM you a custom clipping proposal within 24 hours.</p>
+
+            <form onsubmit="handleMessageSubmit(event)" class="grid grid-cols-2 gap-6">
+                <div class="col-span-2 md:col-span-1">
+                    <label class="text-xs uppercase tracking-widest block mb-2">Your Name</label>
+                    <input id="msgName" type="text" required
+                           class="w-full bg-white/10 border border-white/30 focus:border-[#00f0ff] rounded-3xl px-8 py-6 outline-none">
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <label class="text-xs uppercase tracking-widest block mb-2">Creator Handle</label>
+                    <input id="msgHandle" type="text" placeholder="@yourhandle" required
+                           class="w-full bg-white/10 border border-white/30 focus:border-[#00f0ff] rounded-3xl px-8 py-6 outline-none">
+                </div>
+
+                <div class="col-span-2">
+                    <label class="text-xs uppercase tracking-widest block mb-2">Campaign Details</label>
+                    <textarea id="msgDetails" rows="4" placeholder="I have a 3-hour podcast / 10 live streams / etc..." required
+                              class="w-full bg-white/10 border border-white/30 focus:border-[#00f0ff] rounded-3xl px-8 py-6 outline-none resize-none"></textarea>
+                </div>
+
+                <div class="col-span-2">
+                    <button type="submit"
+                            class="w-full py-6 bg-white text-black rounded-3xl text-xl font-semibold flex items-center justify-center gap-x-3">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        SEND MESSAGE — WE'LL DM YOU
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function initializeTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: {
+                    extend: {}
+                }
+            }
+        }
+
+        function showEmailPopup() {
+            const popup = document.getElementById('emailPopup')
+            popup.classList.remove('hidden')
+            popup.classList.add('flex')
+        }
+
+        function hideEmailPopup() {
+            const popup = document.getElementById('emailPopup')
+            popup.classList.add('hidden')
+            popup.classList.remove('flex')
+        }
+
+        function handleEmailSubmit(e) {
+            e.preventDefault()
+            const btn = e.target.querySelector('button')
+            const originalText = btn.textContent
+            btn.innerHTML = `✅ Claimed! Check your email in 2 minutes...`
+            setTimeout(() => {
+                hideEmailPopup()
+                alert("🎉 Thank you! Your free sample clip is on the way.")
+                btn.textContent = originalText
+            }, 1800)
+        }
+
+        function showMessageModal() {
+            const modal = document.getElementById('messageModal')
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+
+        function hideMessageModal() {
+            const modal = document.getElementById('messageModal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        function handleMessageSubmit(e) {
+            e.preventDefault()
+            const btn = e.target.querySelector('button')
+            const original = btn.innerHTML
+            btn.innerHTML = `<i class="fa-solid fa-check mr-3"></i> MESSAGE SENT — CHECK YOUR DMs SOON`
+            setTimeout(() => {
+                hideMessageModal()
+                alert("🚀 Your campaign inquiry has been sent. Our team will DM you within 24 hours!")
+                btn.innerHTML = original
+            }, 1500)
+        }
+
+        function selectProduct(index) {
+            const products = [
+                "Quick 15-Clip Pack selected — $1,299",
+                "Viral Reel System selected — $3,499/mo (most popular)",
+                "Full Campaign Kit selected — $8,900"
+            ]
+            alert(products[index] + "\n\nA member of our team will message you shortly to finalize.")
+            showMessageModal()
+        }
+
+        function fakePlayVideo() {
+            alert("▶️ Playing demo reel...\n\n(In production this would open a beautiful video modal with real clips)")
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            menu.classList.toggle('hidden')
+        }
+
+        function animateOnScroll() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1'
+                        entry.target.style.transform = 'translateY(0)'
+                    }
+                })
+            })
+
+            document.querySelectorAll('.clip-card').forEach(card => {
+                card.style.opacity = '0'
+                card.style.transform = 'translateY(30px)'
+                observer.observe(card)
+            })
+        }
+
+        window.onload = function() {
+            initializeTailwind()
+            animateOnScroll()
+
+            setTimeout(() => {
+                if (Math.random() > 0.4) showEmailPopup()
+            }, 8000)
+
+            console.log('%c✅ ClipScale professional animated website ready!', 'color:#00f0ff; font-size:18px; font-weight:bold')
+        }
+    </script>
+</body>
+</html>
