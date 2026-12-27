@@ -1,0 +1,19 @@
+{
+  "name": "brandlogistics-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render ClippingPromo ../out/clipping-blueprint-promo.mp4",
+    "still": "remotion still ClippingPromo"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^6.0.0",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/fonts": "^4.0.551",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551",
+    "typescript": "^7.1.2"
+  }
+}

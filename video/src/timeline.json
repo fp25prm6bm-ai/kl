@@ -1,0 +1,39 @@
+{
+  "fps": 30,
+  "durationInFrames": 1050,
+  "scenes": {
+    "crowd":  {"from": 0,   "to": 250},
+    "clip":   {"from": 240, "to": 454},
+    "paid":   {"from": 444, "to": 532},
+    "system": {"from": 522, "to": 778},
+    "reveal": {"from": 768, "to": 1050}
+  },
+  "captions": [
+    {"at": 0,   "text": "EVERYONE WANTS TO"},
+    {"at": 36,  "text": "MAKE MONEY *ONLINE.*"},
+    {"at": 78,  "text": "BUT MOST PEOPLE THINK"},
+    {"at": 108, "text": "YOU NEED A *CAMERA,*"},
+    {"at": 138, "text": "A *FACE,*"},
+    {"at": 162, "text": "AND *FOLLOWERS.*"},
+    {"at": 198, "text": "YOU *DON'T.*"},
+    {"at": 240, "text": "THERE'S *ANOTHER* WAY."},
+    {"at": 282, "text": "IT'S CALLED *CLIPPING.*"},
+    {"at": 324, "text": "TAKE *LONG* VIDEOS,"},
+    {"at": 360, "text": "CUT THE *BEST* MOMENTS,"},
+    {"at": 400, "text": "POST THEM AS *SHORTS.*"},
+    {"at": 444, "text": "WHEN THEY GET *VIEWS,*"},
+    {"at": 480, "text": "YOU GET *PAID.*"},
+    {"at": 522, "text": "NO *HYPE.*"},
+    {"at": 552, "text": "NO FAKE *SCREENSHOTS.*"},
+    {"at": 588, "text": "JUST A CLEAR *SYSTEM.*"},
+    {"at": 630, "text": "FIND A *CAMPAIGN.*"},
+    {"at": 666, "text": "*CLIP* IT."},
+    {"at": 696, "text": "*POST* IT."},
+    {"at": 726, "text": "GET *PAID.*"},
+    {"at": 768, "text": "INTRODUCING"},
+    {"at": 810, "text": "THE CLIPPING *BLUEPRINT.*"},
+    {"at": 858, "text": "A STEP-BY-STEP GUIDE"},
+    {"at": 894, "text": "FOR COMPLETE *BEGINNERS.*"},
+    {"at": 936, "text": "START *TODAY.*"}
+  ]
+}
