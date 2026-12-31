@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Clipping Blueprint</title>
+<meta name="claude:search" content="Sales page for The Clipping Blueprint, a $37 written beginner's guide to cutting long videos into short clips and getting paid for it. Black and white with wireframe figures, glass, film grain and line diagrams. Visitors can mark a clip on a sample episode, browse the fifteen parts, work out earnings and read questions. A landing page or product website.">
+<meta name="description" content="A $37 beginner's guide to clipping: cut long videos into short clips for TikTok, YouTube Shorts and Instagram Reels, and get paid for it.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cg fill='%23fff'%3E%3Crect x='5' y='13' width='8' height='12' rx='2.5'/%3E%3Crect x='14.5' y='7' width='4' height='12' rx='2'/%3E%3Crect x='20' y='13' width='7' height='12' rx='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<!-- Put your Gumroad or Whop product link in data-checkout. While it is empty the buy button says checkout opens soon. -->
+<body data-checkout="">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a class="logo" href="#top">
+    <svg viewBox="0 0 26 20" width="26" height="20" aria-hidden="true"><rect x="0" y="7" width="9" height="13" rx="3"/><rect x="11" y="0" width="4" height="13" rx="2"/><rect x="17" y="7" width="9" height="13" rx="3"/></svg>
+    The Clipping Blueprint
+  </a>
+  <nav aria-label="Sections">
+    <a href="#try">Try a cut</a><a href="#inside">What's inside</a><a href="#earnings">Earnings</a><a href="#questions">Questions</a>
+  </nav>
+  <a class="btn small" href="#buy">Get the guide</a>
+</header>
+
+<main id="main">
+
+<section id="top" class="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="crop" id="heroCrop" aria-hidden="true"><i></i><i></i><i></i><i></i><b>9:16</b><p id="heroCaption"></p></div>
+  <div class="lede">
+    <h1><span>Cut long videos into short clips.</span> <span>Get paid for it.</span></h1>
+    <p>A beginner's guide to clipping for TikTok, YouTube Shorts and Instagram Reels. You don't need a camera, a following or your own face on screen.</p>
+    <p class="acts"><a class="btn" href="#buy">Get the guide, $37</a><a class="quiet" href="#try">Try a cut first</a></p>
+  </div>
+</section>
+
+<section class="watch">
+  <canvas id="watchCanvas" aria-hidden="true"></canvas>
+  <div class="text">
+    <h2>Nobody sends a friend a three-hour podcast. They send the 45 seconds that made them stop.</h2>
+    <p>Clipping is finding those seconds, cutting them out and posting them where people scroll. Podcasts, streamers and brands pay for it because the clips are how new people find them.</p>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap">
+    <div class="head">
+      <h2>Find the clip in this one</h2>
+      <p>Here are 84 seconds of a made-up podcast. Mark where the clip should start and where it should end: drag the handles, tap the glass keys, or press <kbd>I</kbd> and <kbd>O</kbd> like you would in an editor. There's no sound, so read along.</p>
+    </div>
+    <div class="bench">
+      <div class="phone">
+        <canvas id="clipCanvas" aria-hidden="true"></canvas>
+        <p id="clipCaption" aria-hidden="true"></p>
+        <span id="clipLength"></span>
+      </div>
+      <div class="keys">
+        <canvas id="keysCanvas" aria-hidden="true"></canvas>
+        <button type="button" id="keyIn" aria-label="Mark start here (I)"></button>
+        <button type="button" id="keyOut" aria-label="Mark end here (O)"></button>
+      </div>
+      <div class="desk">
+        <ol id="lines" class="lines"></ol>
+        <div class="track" id="track">
+          <canvas id="waveCanvas" aria-hidden="true"></canvas>
+          <button type="button" class="grip in" id="gripIn" role="slider" aria-label="Clip start"></button>
+          <button type="button" class="grip out" id="gripOut" role="slider" aria-label="Clip end"></button>
+        </div>
+        <div class="verdict">
+          <dl aria-live="polite">
+            <div><dt id="vInT"></dt><dd id="vIn"></dd></div>
+            <div><dt id="vOutT"></dt><dd id="vOut"></dd></div>
+          </dl>
+          <p class="acts"><button type="button" class="btn small" id="play">Pause</button><button type="button" class="quiet" id="again">Clear and start over</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pays">
+  <canvas id="tunnelCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Who pays you, and what for</h2>
+    <div class="three">
+      <div><h3>Creators and brands pay you directly</h3><p>They have hours of video and no time to cut it. You agree a number of clips and a price, and you're paid however the clips perform.</p></div>
+      <div><h3>Or you share what an account earns</h3><p>You run a creator's clip account, and the two of you split what the platforms pay for its views. It starts slowly, then builds.</p></div>
+      <div><h3>The guide has you do both</h3><p>Client work brings in the first money. Shared accounts take months to pay, but they don't go back to zero every month.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wall" aria-labelledby="wallTitle">
+  <h2 id="wallTitle" class="wrap">The method, on one wall</h2>
+  <div class="board" tabindex="0" role="group" aria-label="Line diagrams">
+    <svg viewBox="0 0 360 220" role="img" aria-label="One episode becomes five clips">
+      <text x="20" y="28">One episode</text><rect x="20" y="40" width="320" height="24" rx="6"/>
+      <g class="f"><rect x="58" y="40" width="9" height="24"/><rect x="112" y="40" width="13" height="24"/><rect x="172" y="40" width="7" height="24"/><rect x="226" y="40" width="14" height="24"/><rect x="292" y="40" width="9" height="24"/></g>
+      <path class="t" d="M62 70 46 112M118 70l-6 42M176 70l4 42M233 70l14 42M297 70l17 42"/>
+      <rect x="27" y="118" width="38" height="66" rx="6"/><rect x="93" y="118" width="38" height="66" rx="6"/><rect class="f" x="161" y="118" width="38" height="66" rx="6"/><rect x="228" y="118" width="38" height="66" rx="6"/><rect x="295" y="118" width="38" height="66" rx="6"/>
+      <text x="180" y="210" class="m">Five clips</text>
+    </svg>
+    <svg viewBox="0 0 360 220" role="img" aria-label="Most viewers leave in the first seconds, so open on the best line">
+      <path class="t" d="M30 16v160h316"/><path d="M30 34C60 38 66 114 96 122S210 138 340 146"/><circle class="f" cx="63" cy="77" r="5"/>
+      <text x="80" y="66">Most people leave here</text><path class="t" d="M30 184v8M96 184v8"/><text x="63" y="208" class="m">3 sec</text><text x="346" y="208" class="e">So open on the best line</text>
+    </svg>
+    <svg viewBox="0 0 400 220" role="img" aria-label="The feed tests a clip on a few strangers, then more, then everyone">
+      <circle cx="52" cy="110" r="30"/><circle cx="78" cy="110" r="56"/><circle cx="118" cy="110" r="96"/>
+      <circle class="f" cx="52" cy="110" r="3"/><path class="ice" d="M60 110h196m-7-5 7 5-7 5"/>
+      <text x="268" y="70">A few strangers</text><text x="268" y="114">More strangers</text><text x="268" y="158">Everyone</text>
+      <path class="t" d="M262 66 66 86M262 154l-58-4"/>
+    </svg>
+    <svg viewBox="0 0 300 300" role="img" aria-label="Views flat? Quit, or write a new first line and post again until it works">
+      <text x="110" y="22" class="m">Views flat?</text><path d="M110 32v16M50 62V48h120v14m-124-5 4 5 4-5m112 0 4 5 4-5"/><text x="50" y="82" class="m">Quit</text><text x="170" y="82" class="m">New first line</text>
+      <path d="M170 92v28M120 134v-14h100v14m-104-5 4 5 4-5m92 0 4 5 4-5"/><text x="120" y="154" class="m">Quit</text><text x="220" y="154" class="m">New first line</text>
+      <path d="M220 164v28M170 206v-14h100v14m-104-5 4 5 4-5m92 0 4 5 4-5"/><text x="170" y="226" class="m">Quit</text><text x="266" y="226" class="m">It lands</text><circle class="f" cx="270" cy="246" r="7"/>
+    </svg>
+    <svg viewBox="0 0 560 220" class="wide" role="img" aria-label="A waveform: skip the setup, keep the good bit, drop the waffle">
+      <g id="dWave"></g><path class="ice" d="M214 24h-12v128h12M330 24h12v128h-12"/>
+      <text x="100" y="186" class="m">Setup</text><text x="272" y="186" class="m big">The bit</text><text x="452" y="186" class="m">Waffle</text>
+    </svg>
+    <svg viewBox="0 0 300 300" role="img" aria-label="Brief, find, cut, post, read the numbers, repeat">
+      <circle cx="150" cy="150" r="84" stroke-dasharray="78 27.6" stroke-dashoffset="-14"/>
+      <text x="150" y="60" class="m">Brief</text><text x="238" y="122">Find</text><text x="206" y="228">Cut</text><text x="94" y="228" class="e">Post</text><text x="62" y="112" class="e">Read the</text><text x="62" y="132" class="e">numbers</text>
+      <circle class="f orbit" cx="150" cy="66" r="4.5"/>
+    </svg>
+    <svg viewBox="0 0 374 220" role="img" aria-label="Crop the wide picture down to a tall one around the speaker">
+      <rect x="14" y="50" width="196" height="110" rx="4"/><path class="t" d="M14 124h196"/><circle cx="62" cy="88" r="11"/><path d="M42 124c0-16 9-22 20-22s20 6 20 22"/><circle cx="146" cy="88" r="11"/><path d="M126 124c0-16 9-22 20-22s20 6 20 22"/>
+      <rect class="ice" x="115" y="50" width="62" height="110" stroke-dasharray="6 5"/><path d="M226 105h36m-7-5 7 5-7 5"/>
+      <rect x="280" y="34" width="70" height="124" rx="6"/><circle cx="315" cy="78" r="17"/><path d="M286 134c0-24 13-34 29-34s29 10 29 34"/>
+      <text x="112" y="186" class="m">What they filmed</text><text x="315" y="186" class="m">What you post</text>
+    </svg>
+    <svg viewBox="0 0 360 220" role="img" aria-label="Out of a hundred clips, most do little and a few do nearly all the work">
+      <g id="dDots"></g><text x="196" y="66">100 clips.</text><text x="196" y="94">Most do little.</text><text x="196" y="122">A few do nearly</text><text x="196" y="146">all the work.</text>
+    </svg>
+    <svg viewBox="0 0 400 220" role="img" aria-label="One clip a day beats ten clips on one Sunday">
+      <text x="14" y="42">Ten clips on Sunday</text><g id="dOnce"></g><text x="14" y="142">One clip a day</text><g id="dDaily"></g>
+    </svg>
+    <svg viewBox="0 0 240 220" role="img" aria-label="Tonight: pick one episode, find three moments, cut one, post it">
+      <rect x="10" y="10" width="220" height="196"/><text x="120" y="44" class="m">Tonight</text><path d="M82 52h76"/>
+      <path d="M28 70h14v14H28zM28 104h14v14H28zM28 138h14v14H28zM28 172h14v14H28z"/><path class="ice" d="m30 76 5 6 11-15"/>
+      <text x="54" y="84">Pick one episode</text><text x="54" y="118">Find three moments</text><text x="54" y="152">Cut one</text><text x="54" y="186">Post it</text>
+    </svg>
+  </div>
+</section>
+
+<section id="inside" class="inside">
+  <div class="pin">
+    <canvas id="houseCanvas" aria-hidden="true"></canvas>
+    <h2>Fifteen parts, from your first clip to your first hire</h2>
+    <p class="mark"><i></i><span id="chapterNo"></span></p>
+    <ol class="wheel" id="wheel"></ol>
+    <p class="about" id="about" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="pages">
+  <div class="wrap head">
+    <h2>Pages you'll keep open while you work</h2>
+    <p>Three samples, condensed from the guide. Drag them around, or tap one to bring it forward. The figures in the log are examples.</p>
+  </div>
+  <div class="screen" id="screen">
+    <article class="win" style="--x:4%;--y:3%"><h3>hooks.txt</h3><div tabindex="0"><pre>FIVE WAYS TO OPEN A CLIP
+
+Contradiction
+  "Your savings account is making you broke."
+
+Number
+  "I made $63,000 in 30 days with zero ad spend."
+
+Mid-story
+  "And then he pulled out the contract."
+
+Direct address
+  "If you're still charging by the hour, this is for you."
+
+Pattern interrupt
+  A sudden close-up. An odd sound. Text nobody expected.
+
+When you scan an episode, hunt for a bold claim, a specific number, or the start of a story.</pre></div></article>
+    <article class="win" style="--x:50%;--y:0%"><h3>before-you-post.txt</h3><div tabindex="0"><pre>BEFORE YOU POST
+
+[x] Pauses over 0.3 seconds cut out
+[x] A fresh hook at 15 to 20 seconds
+[x] Captions white with a black outline
+[x] Captions clear of the app's buttons
+[ ] Every auto-caption mistake fixed
+[ ] No watermark from another app
+[ ] Ends on a finished thought
+[ ] Watched back on your phone
+
+If you would swipe past it, redo it.</pre></div></article>
+    <article class="win" style="--x:33%;--y:46%"><h3>post-log.csv</h3><div tabindex="0"><pre>day  app     hook      7 days  seen
+Mon  TikTok  story      1,240   61%
+Mon  Shorts  story        310   48%
+Tue  TikTok  address      190   33%
+Tue  Reels   address      145   30%
+Wed  TikTok  number     2,875   66%
+
+seen = how many watched to the end
+
+Log every clip, even the bad ones. After about 30 you'll see which hooks and lengths your audience stays for. Make more of those.</pre></div></article>
+  </div>
+</section>
+
+<section class="month">
+  <div class="wrap"><h2>What the first 90 days look like</h2></div>
+  <canvas id="runCanvas" aria-hidden="true"></canvas>
+  <ol class="wrap weeks">
+    <li><h3>Week 1</h3><p>Learn one free editor. Cut three practice clips from an hour-long video and watch them back on your phone.</p></li>
+    <li><h3>Week 2</h3><p>Get to a dozen clips you'd show a stranger. Put them on one simple page.</p></li>
+    <li><h3>Weeks 3 and 4</h3><p>Write to creators with a free clip attached, and start posting on your own accounts. Most people won't reply, and that's normal.</p></li>
+    <li><h3>Months 2 and 3</h3><p>Deliver, report what worked and keep writing to people. Start your first shared account.</p></li>
+  </ol>
+</section>
+
+<section id="earnings" class="earn">
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="head">
+      <h2>Do the sum before you buy</h2>
+      <p>The guide's part-time scenario is 10 to 15 hours a week. It runs from $0 to $500 a month for the first three months, and $1,500 to $3,000 a month by the second half of the year. That's an estimate, and nobody can promise it. Try your own numbers.</p>
+    </div>
+    <form class="sum" id="sum">
+      <label for="clients">Clients <output id="oClients"></output></label><input type="range" id="clients" min="0" max="6" value="1">
+      <label for="fee">Each pays, a month <output id="oFee"></output></label><input type="range" id="fee" min="100" max="2500" step="50" value="300">
+      <label for="shared">Shared-account views <output id="oShared"></output></label><input type="range" id="shared" min="0" max="100" value="37">
+      <p id="sumText"></p>
+      <p class="note">Example numbers. Views count at $0.40 per 1,000, the low end the guide gives for TikTok, with 40% going to you. TikTok only pays accounts with 10,000 followers and 100,000 views in the last 30 days.</p>
+    </form>
+  </div>
+</section>
+
+<section id="questions" class="ask">
+  <div class="wrap">
+    <h2>Fair questions</h2>
+    <div class="chats">
+      <div class="chat"><h3>Do I need followers?</h3><p>No. Clients want to see sample clips, and a shared account starts from zero like any other. TikTok won't pay until it has 10,000 followers, which is why client work comes first.</p></div>
+      <div class="chat"><h3>Can I just clip anyone's video?</h3><p>You need the creator's permission to earn from their content. The guide covers what to put in writing, including which videos you can use and how the money is split.</p></div>
+      <div class="chat"><h3>What do I need to start?</h3><p>A laptop from the last few years or a decent phone, and CapCut, which is free. The guide tells you which paid tools can wait until you have clients.</p></div>
+      <div class="chat"><h3>How soon would I get paid?</h3><p>Client work is quicker. The guide expects steady outreach to bring one or two paying clients in about two months. Shared accounts can earn almost nothing for the first three.</p></div>
+      <div class="chat"><h3>Is this a video course?</h3><p>It's a written guide, about 13,000 words in fifteen parts. You download it and keep it, and there's a community link in your purchase confirmation.</p></div>
+      <div class="chat"><h3>Is it easy money?</h3><p>No. It's a skill with a slow first few months. Most of the people you write to won't answer, and the guide is straight with you about that.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="buy" class="buy">
+  <canvas id="fluidCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Read it tonight. Cut your first clip tomorrow.</h2>
+    <div class="glassy">
+      <div class="glass pill">
+        <span class="disc"><svg viewBox="0 0 26 20" width="26" height="20" aria-hidden="true"><rect x="0" y="7" width="9" height="13" rx="3"/><rect x="11" y="0" width="4" height="13" rx="2"/><rect x="17" y="7" width="9" height="13" rx="3"/></svg></span>
+        <p><b>The Clipping Blueprint</b> <em>PDF</em><br>Written guide, fifteen parts</p>
+      </div>
+      <div class="glass menu">
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Fifteen parts, step by step</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2zM9 9h6M9 13h6"/></svg>90-day plan and outreach method</li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Instant download</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>One payment, yours to keep</li>
+        </ul>
+        <a class="take" id="checkout" href="#buy"><span>Get the guide</span><b>$37</b></a>
+        <p id="soon" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <footer class="wrap">
+    <p>The Clipping Blueprint</p>
+    <nav aria-label="Footer"><a href="#try">Try a cut</a><a href="#inside">What's inside</a><a href="#earnings">Earnings</a><a href="#questions">Questions</a></nav>
+    <p class="note">Results depend on your work, your clients and the platforms. Earnings mentioned here are estimates and worked examples, and yours may be lower or zero. Not affiliated with TikTok, YouTube or Instagram.</p>
+  </footer>
+</section>
+
+</main>
+<script src="js/core.js"></script>
+<script src="js/mesh.js"></script>
+<script src="js/figure.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>
